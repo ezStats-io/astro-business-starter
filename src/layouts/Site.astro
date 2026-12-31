@@ -1,0 +1,53 @@
+---
+import { business } from '../business.mjs';
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, business.origin);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} | {business.name}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title + ' | ' + business.name} />
+  <meta property="og:description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {business.demo && <meta name="robots" content="noindex, follow" />}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="/">{business.name}</a>
+    <nav aria-label="Main"><a href="/services/">Services</a><a href="/about/">About</a><a href="/quote/">Request a quote</a></nav>
+  </header>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer><span>{business.demo ? 'Fictional sample practice' : business.name}</span><a href="/privacy/">Privacy</a></footer>
+</body>
+</html>
+<style is:global>
+  :root { color: #24251c; background: #f8f5eb; font-family: system-ui, sans-serif; line-height: 1.6; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; padding-inline: clamp(1rem, 5vw, 4rem); max-width: 80rem; }
+  header, footer, nav { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+  header, footer { justify-content: space-between; padding-block: 1.4rem; border-bottom: 1px solid #77756a; }
+  footer { border-bottom: 0; border-top: 1px solid #77756a; margin-top: 4rem; }
+  main { min-height: 55vh; padding-top: clamp(2rem, 7vw, 6rem); }
+  a { color: #285337; text-underline-offset: .18em; }
+  .brand, h1, h2 { font-family: Georgia, serif; }
+  .brand { color: inherit; font-weight: bold; }
+  h1 { font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1.03; max-width: 15ch; margin: 0 0 1rem; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.15; }
+  p { max-width: 60ch; }
+  section { margin-top: clamp(2rem, 5vw, 4rem); }
+  .lead { font-size: 1.2rem; }
+  .button, button { display: inline-block; background: #285337; color: white; padding: .7rem 1rem; font: inherit; border: 0; cursor: pointer; }
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem; }
+  article { border-top: 2px solid #285337; padding: .5rem 1rem 1rem 0; }
+  input, textarea { font: inherit; width: 100%; padding: .5rem; border: 1px solid #77756a; }
+  form { max-width: 34rem; }
+  label { display: block; font-weight: 650; }
+  :focus-visible { outline: 3px solid #a13e15; outline-offset: 4px; }
+  .skip { position: absolute; top: -5rem; background: white; padding: .5rem; }
+  .skip:focus { top: .5rem; }
+</style>

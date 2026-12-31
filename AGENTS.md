@@ -1,0 +1,1 @@
+Build and test using the checked-in scripts. Preserve the owner's analytics and privacy choices. Before declaring a release ready, verify links, canonical origin, redirects and form delivery. Optional ezStats measurement stays disabled unless requested. Report any remaining unverified checks.

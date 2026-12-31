@@ -1,0 +1,14 @@
+---
+import Site from '../layouts/Site.astro';
+import { services } from '../business.mjs';
+export function getStaticPaths() {
+  return services.map(service => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props;
+---
+<Site title={service.title} description={service.summary}>
+  <h1>{service.title}</h1><p class="lead">{service.summary}</p>
+  <section><h2>What we do</h2><p>{service.detail}</p></section>
+  <section><h2>What you receive</h2><p>{service.deliverable}</p></section>
+  <section><h2>Can we start midyear?</h2><p>Yes. We start by identifying the last reconciled period and agree on what needs to be caught up.</p><a class="button" href="/quote/">Request a quote</a></section>
+</Site>

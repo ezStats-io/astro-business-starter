@@ -1,0 +1,8 @@
+---
+import Site from '../layouts/Site.astro';
+import { business } from '../business.mjs';
+---
+<Site title="Privacy" description="What the site does with visitor information.">
+  <h1>Privacy</h1>
+  {business.demo ? <p>The sample form processes demo details in your browser and discards them after the simulation. This starter ships without analytics.</p> : <p>The website offers an email contact link. Email you send is handled by the practice and its email provider.</p>}
+</Site>

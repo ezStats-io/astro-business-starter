@@ -1,0 +1,10 @@
+---
+import Site from '../layouts/Site.astro';
+import { business } from '../business.mjs';
+---
+<Site title="About" description="Learn about our monthly accounting process.">
+  <h1>About the practice</h1>
+  <p>{business.name} helps owners keep a regular accounting schedule. Each month ends with a review of the records and a short list of decisions to make.</p>
+  {business.demo ? <p>This website illustrates a fictional practice.</p> : <a href={`mailto:${business.email}`}>{business.email}</a>}
+  <p><a href="/quote/">Request a quote</a></p>
+</Site>

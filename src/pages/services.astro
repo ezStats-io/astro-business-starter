@@ -1,0 +1,8 @@
+---
+import Site from '../layouts/Site.astro';
+import { services } from '../business.mjs';
+---
+<Site title="Services" description="Explore accounting services for a small business.">
+  <h1>Services</h1>
+  <div class="services">{services.map(service => <article><h2><a href={`/${service.slug}/`}>{service.title}</a></h2><p>{service.summary}</p></article>)}</div>
+</Site>

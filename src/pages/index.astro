@@ -1,0 +1,15 @@
+---
+import Site from '../layouts/Site.astro';
+import { services } from '../business.mjs';
+---
+<Site title="Accounting for small businesses" description="Bookkeeping, payroll coordination and tax preparation for small businesses.">
+  <h1>Clear books for busy owners.</h1>
+  <p class="lead">Get a reliable monthly close, keep payroll organized, and have your records ready at tax time.</p>
+  <a class="button" href="/quote/">Request a quote</a>
+  <section aria-labelledby="services"><h2 id="services">How we can help</h2>
+    <div class="services">{services.map(service => <article>
+      <h3><a href={`/${service.slug}/`}>{service.title}</a></h3><p>{service.summary}</p>
+    </article>)}</div>
+  </section>
+  <section><h2>What happens first</h2><p>Tell us what you need. We review the state of your records, agree on a scope, and set a schedule for decisions and handoffs.</p><a href="/about/">Meet the practice</a></section>
+</Site>

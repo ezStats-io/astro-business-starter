@@ -1,0 +1,34 @@
+---
+import Site from '../layouts/Site.astro';
+import { business } from '../business.mjs';
+---
+<Site title="Request a quote" description="Choose the accounting work you would like to discuss.">
+  <h1>Request a quote</h1>
+  {business.demo ? <>
+    <p id="demo-note">This form is a demo. Use sample details.</p>
+    <form id="quote" aria-describedby="demo-note" method="dialog">
+      <p><label for="name">Name</label><input id="name" required maxlength="80" /></p>
+      <p><label for="email">Email</label><input id="email" type="email" required maxlength="254" /></p>
+      <p><label for="details">What do you need help with?</label><textarea id="details" required maxlength="500"></textarea></p>
+      <button type="submit">Try demo submission</button>
+      <p id="form-result" role="status"></p>
+    </form>
+  </> : <a class="button" href={`mailto:${business.email}`}>Email the practice</a>}
+</Site>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#quote');
+  const button = form?.querySelector('button');
+  const result = document.querySelector('#form-result');
+  if (form && button && result) {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      button.disabled = true;
+      result.textContent = 'Checking your demo submission…';
+      window.setTimeout(() => {
+        form.reset();
+        result.textContent = 'Demo complete. No inquiry was sent.';
+        button.disabled = false;
+      }, 250);
+    });
+  }
+</script>
